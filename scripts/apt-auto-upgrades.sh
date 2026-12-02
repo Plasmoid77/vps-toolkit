@@ -19,6 +19,23 @@ APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 EOF
 
+# Debian derivatives such as LMDE name their release differently from the Debian release they
+# are built on (faye vs bookworm), so the stock patterns (${distro_codename}-security) never match
+# Debian's security archive there and nothing would be upgraded. Allow it by its Debian codename.
+os_release() { sed -n "s/^$1=//p" /etc/os-release | tr -d '"'; }
+debian_codename=$(os_release DEBIAN_CODENAME)
+own_codename=$(os_release VERSION_CODENAME)
+derivative_conf=/etc/apt/apt.conf.d/52unattended-upgrades-debian-base
+if [ -n "$debian_codename" ] && [ "$debian_codename" != "$own_codename" ]; then
+    cat > "$derivative_conf" <<EOF
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${debian_codename}-security,label=Debian-Security";
+};
+EOF
+else
+    rm -f "$derivative_conf"
+fi
+
 systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
 
 printf '\n\033[1;32m%s\n%s\n%s\033[0m\n' \

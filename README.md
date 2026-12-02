@@ -143,6 +143,7 @@ The script installs `unattended-upgrades`, enables the `apt-daily` and `apt-dail
 |---|---|
 | `/etc/apt/apt.conf.d/20auto-upgrades` | Daily package-list refresh, daily unattended upgrades, weekly cache cleanup |
 | `/etc/apt/apt.conf.d/52unattended-upgrades-local` | No automatic reboot; remove unused dependencies |
+| `/etc/apt/apt.conf.d/52unattended-upgrades-debian-base` | Only on Debian derivatives with their own codename (`DEBIAN_CODENAME` in `/etc/os-release`, e.g. LMDE): also take Debian security updates for that Debian release, which the stock patterns miss there |
 
 Inspect operation with:
 
