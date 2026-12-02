@@ -141,7 +141,7 @@ wget -qO- https://raw.githubusercontent.com/Plasmoid77/vps-toolkit/main/scripts/
 |---|---|
 | `/etc/apt/apt.conf.d/20auto-upgrades` | Ежедневное обновление списков, ежедневные unattended upgrades, еженедельная очистка кэша |
 | `/etc/apt/apt.conf.d/52unattended-upgrades-local` | Без автоматической перезагрузки; удаление ненужных зависимостей |
-| `/etc/apt/apt.conf.d/52unattended-upgrades-debian-base` | Только на производных Debian со своим кодовым именем (`DEBIAN_CODENAME` в `/etc/os-release`, например LMDE): также ставить обновления безопасности Debian для этого выпуска, которые стандартные шаблоны там пропускают |
+| `/etc/apt/apt.conf.d/52unattended-upgrades-debian-base` | Только на производных Debian со своим кодовым именем (`DEBIAN_CODENAME` в `/etc/os-release`, например LMDE): также ставить обновления безопасности Debian (для того выпуска, что включён в sources.list), которые стандартные шаблоны там пропускают |
 
 ```bash
 systemctl list-timers 'apt-daily*' --no-pager
